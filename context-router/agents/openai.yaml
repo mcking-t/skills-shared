@@ -1,0 +1,6 @@
+interface:
+  display_name: "Context Router"
+  short_description: "Save chat context with focused, cost-aware workers"
+  default_prompt: "Use $context-router to assess this task and delegate substantial work with minimal sufficient context."
+policy:
+  allow_implicit_invocation: true

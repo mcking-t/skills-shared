@@ -1,0 +1,29 @@
+{
+  "id": "mobile-app-starter",
+  "name": "Mobile App Starter (Expo + Bun/Hono)",
+  "version": "1.0.0",
+  "owner": "buildwithomar",
+  "source": "community",
+  "license": "MIT",
+  "type": "package",
+  "shape": "bundle",
+  "summary": "A cross-platform iOS + Android build starter: an Expo SDK 54 / React Native app plus a Bun + Hono + Prisma backend, wired for email-OTP auth (Better Auth), NativeWind styling, Zustand state, RevenueCat purchases, and an EAS build/submit pipeline. Installs the architecture, conventions, and a de-Vibecoded starter skeleton so a new app is building features in minutes: no design work, no product logic, no secrets.",
+  "tagline": "Clone, rename, ship. A real Expo + backend starter that's ready to build on.",
+  "tags": [
+    "mobile",
+    "expo",
+    "react-native",
+    "bun",
+    "hono",
+    "starter",
+    "package"
+  ],
+  "cta": {
+    "kind": "install",
+    "primary": "Install"
+  },
+  "tile": {
+    "color": "sky",
+    "glyph": "device"
+  }
+}

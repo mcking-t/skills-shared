@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ad · 1:1 — 3D skew example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* DESIGN TOKENS (see ../tokens.css) — brand-neutral */
+:root{
+  --bg:#f8f7f4; --text:#0f0f14; --sec:#6f6b7a; --ter:#9a96a3;
+  --accent:#2f6bff; --accent2:#5b8bff; --hl:#ffe27a;
+  --disp:'Space Grotesk',system-ui,sans-serif; --inter:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{background:#0a0a0c;color:var(--text);font-family:var(--inter);-webkit-font-smoothing:antialiased;
+     overflow:hidden;display:grid;place-items:center}
+
+/* ── THE CANVAS ── */
+.stage{position:relative;width:min(100vw,100vh);height:min(100vw,100vh);
+  background:linear-gradient(178deg,#f8f7f4 0%,#f2f2f4 50%,#e7e6ec 100%);
+  overflow:hidden;container-type:size;isolation:isolate;padding:6.5cqw;
+  display:flex;flex-direction:column}
+
+/* ── SHARED SHELL: layered background ── */
+.stage>.dot-grid{position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(circle,rgba(15,15,20,.075) .17cqw,transparent .18cqw);background-size:1.4cqw 1.4cqw;
+  -webkit-mask-image:linear-gradient(to bottom,#000 40%,rgba(0,0,0,0) 88%);mask-image:linear-gradient(to bottom,#000 40%,rgba(0,0,0,0) 88%)}
+.stage>.fade{position:absolute;left:0;right:0;bottom:0;height:52cqw;pointer-events:none;z-index:0;
+  background:linear-gradient(to top,rgba(18,18,26,.32),rgba(18,18,26,.16) 42%,rgba(18,18,26,0) 100%)}
+.stage>.dot-lite{position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(circle,rgba(255,255,255,.22) .17cqw,transparent .18cqw);background-size:1.4cqw 1.4cqw;
+  -webkit-mask-image:linear-gradient(to top,#000 10%,rgba(0,0,0,0) 46%);mask-image:linear-gradient(to top,#000 10%,rgba(0,0,0,0) 46%)}
+.stage>*{position:relative;z-index:1}
+
+/* ── SHARED SHELL: headline + highlight ── */
+h1{margin:0;font-family:var(--disp);font-weight:700;font-size:7.8cqw;line-height:1.02;
+   letter-spacing:-.035em;color:var(--text)}
+h1 .hl{position:relative;display:inline-block}
+h1 .hl::after{content:"";position:absolute;left:-.4cqw;right:-.4cqw;bottom:.55cqw;height:1.8cqw;
+   background:var(--hl);border-radius:.5cqw;z-index:-1;opacity:.9}
+
+/* ── SHARED SHELL: glass chip ── */
+.chip{align-self:flex-start;display:inline-flex;align-items:center;gap:1.25cqw;margin-top:3.4cqw;
+  padding:1.55cqw 3cqw;border-radius:999px;font-size:2.3cqw;font-weight:700;color:#26324d;
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(238,242,250,.5));
+  -webkit-backdrop-filter:blur(1.6cqw) saturate(150%);backdrop-filter:blur(1.6cqw) saturate(150%);
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 2.2cqw 4.2cqw rgba(20,30,60,.16),inset 0 1px 0 rgba(255,255,255,.95)}
+.chip svg{width:2.7cqw;height:2.7cqw;flex:none;color:var(--accent)}
+
+/* ── THE MIDDLE: 3D-skewed device floating in space ── */
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2.6cqw;transform:translateY(-1cqw)}
+.scene{flex:1;display:flex;align-items:center;justify-content:center;perspective:130cqw;perspective-origin:50% 38%}
+.deck{position:relative;width:80%;transform:rotateX(15deg) rotateY(-19deg) rotateZ(2.5deg);transform-style:preserve-3d;
+  border-radius:2.4cqw;overflow:hidden;background:#fff;border:1px solid rgba(15,15,20,.08);
+  box-shadow:0 6cqw 9cqw rgba(15,15,20,.28),0 1.5cqw 3cqw rgba(15,15,20,.16),inset 0 1px 0 rgba(255,255,255,.9)}
+.deck .bar{display:flex;align-items:center;gap:1.2cqw;padding:1.8cqw 2.2cqw;border-bottom:1px solid rgba(15,15,20,.07);background:#f7f7f8}
+.deck .bar i{width:1.7cqw;height:1.7cqw;border-radius:50%;background:rgba(15,15,20,.16)}
+.deck .bar .addr{margin-left:1.1cqw;flex:1;height:2.6cqw;border-radius:99px;background:rgba(15,15,20,.06)}
+.hero{padding:3.6cqw 3.4cqw 3cqw;text-align:center;background:linear-gradient(180deg,#fff,#f5f4f1)}
+.hero .tt{height:4.6cqw;width:66%;margin:0 auto;border-radius:1cqw;background:rgba(15,15,20,.82)}
+.hero .ln{height:1.5cqw;margin:1.5cqw auto 0;border-radius:99px;background:rgba(15,15,20,.12)}
+.hero .ln.s{width:52%}.hero .ln.m{width:66%}
+.hero .btn{display:inline-block;margin-top:2.6cqw;height:4.2cqw;width:34%;border-radius:999px;
+  background:linear-gradient(135deg,var(--accent2),var(--accent))}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw;padding:2.6cqw 3.4cqw 3.6cqw;background:#fff}
+.tiles .tile{height:11cqw;border-radius:1.4cqw;background:#f2f1ee;border:1px solid rgba(15,15,20,.07)}
+.glow{position:absolute;inset:-8cqw -4cqw auto;height:26cqw;z-index:0;pointer-events:none;
+  background:radial-gradient(60% 100% at 50% 0,rgba(47,107,255,.28),rgba(47,107,255,0) 70%);filter:blur(1cqw)}
+
+/* ── SHARED SHELL: gradient CTA ── */
+.foot{display:flex;align-items:center;justify-content:flex-end;margin-top:auto;padding-top:1.2cqw}
+.cta{display:inline-flex;align-items:center;padding:2.4cqw 4.4cqw;border-radius:999px;color:#fff;
+  font-family:var(--inter);font-size:3cqw;font-weight:600;border:1px solid rgba(255,255,255,.18);
+  background:linear-gradient(135deg,var(--accent2),var(--accent) 60%,#4f7bff);
+  box-shadow:0 0 0 .5cqw rgba(47,107,255,.12),0 1.3cqw 3.2cqw rgba(47,107,255,.4),inset 0 1px 0 rgba(255,255,255,.22)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="dot-grid"></div><div class="fade"></div><div class="dot-lite"></div>
+
+  <h1>Pages that<br>feel <span class="hl">alive.</span></h1>
+
+  <div class="chip"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l7 4v8l-7 4-7-4V6l7-4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Launch in minutes</div>
+
+  <div class="mid">
+    <div class="scene">
+      <div class="deck">
+        <div class="glow"></div>
+        <div class="bar"><i></i><i></i><i></i><span class="addr"></span></div>
+        <div class="hero">
+          <div class="tt"></div>
+          <div class="ln m"></div><div class="ln s"></div>
+          <div class="btn"></div>
+        </div>
+        <div class="tiles"><div class="tile"></div><div class="tile"></div><div class="tile"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span class="cta">Build yours</span></div>
+</div>
+</body>
+</html>

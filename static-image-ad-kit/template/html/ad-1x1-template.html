@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- TITLE: rename per ad -->
+<title>Ad · 1:1 — Feature headline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ─────────────────────────────────────────────────────────────
+   DESIGN TOKENS  (see ../tokens.css). Brand-neutral by default.
+   Re-skin the set by changing --accent / --accent2 (CTA) and
+   --hl (highlight). Swap --disp for a brand display face.
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --bg:#f8f7f4; --text:#0f0f14; --sec:#6f6b7a; --ter:#9a96a3;
+  --accent:#2f6bff; --accent2:#5b8bff; --hl:#ffe27a;
+  --disp:'Space Grotesk',system-ui,sans-serif; --inter:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{background:#0a0a0c;color:var(--text);font-family:var(--inter);-webkit-font-smoothing:antialiased;
+     overflow:hidden;display:grid;place-items:center}
+
+/* ── THE CANVAS ── square, container-sized. All inner units are cqw. */
+.stage{position:relative;width:min(100vw,100vh);height:min(100vw,100vh);
+  background:linear-gradient(178deg,#f8f7f4 0%,#f2f2f4 50%,#e7e6ec 100%);
+  overflow:hidden;container-type:size;isolation:isolate;padding:6.5cqw;
+  display:flex;flex-direction:column}
+
+/* ── SHARED SHELL: layered background (keep on every ad) ── */
+.stage>.dot-grid{position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(circle,rgba(15,15,20,.075) .17cqw,transparent .18cqw);background-size:1.4cqw 1.4cqw;
+  -webkit-mask-image:linear-gradient(to bottom,#000 40%,rgba(0,0,0,0) 88%);mask-image:linear-gradient(to bottom,#000 40%,rgba(0,0,0,0) 88%)}
+.stage>.fade{position:absolute;left:0;right:0;bottom:0;height:52cqw;pointer-events:none;z-index:0;
+  background:linear-gradient(to top,rgba(18,18,26,.32),rgba(18,18,26,.16) 42%,rgba(18,18,26,0) 100%)}
+.stage>.dot-lite{position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(circle,rgba(255,255,255,.22) .17cqw,transparent .18cqw);background-size:1.4cqw 1.4cqw;
+  -webkit-mask-image:linear-gradient(to top,#000 10%,rgba(0,0,0,0) 46%);mask-image:linear-gradient(to top,#000 10%,rgba(0,0,0,0) 46%)}
+.stage>*{position:relative;z-index:1}
+
+/* ── SHARED SHELL: display headline + highlight swipe (keep) ── */
+h1{margin:0;font-family:var(--disp);font-weight:700;font-size:7.8cqw;line-height:1.02;
+   letter-spacing:-.035em;color:var(--text)}
+h1 .hl{position:relative;display:inline-block}
+h1 .hl::after{content:"";position:absolute;left:-.4cqw;right:-.4cqw;bottom:.55cqw;height:1.8cqw;
+   background:var(--hl);border-radius:.5cqw;z-index:-1;opacity:.9}
+
+/* ── SHARED SHELL: glass chip (reuse for pills / legends / tags) ── */
+.chip{align-self:flex-start;display:inline-flex;align-items:center;gap:1.25cqw;
+  padding:1.55cqw 3cqw;border-radius:999px;font-size:2.3cqw;font-weight:700;color:#26324d;
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(238,242,250,.5));
+  -webkit-backdrop-filter:blur(1.6cqw) saturate(150%);backdrop-filter:blur(1.6cqw) saturate(150%);
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 2.2cqw 4.2cqw rgba(20,30,60,.16),inset 0 1px 0 rgba(255,255,255,.95)}
+.chip svg{width:2.7cqw;height:2.7cqw;flex:none;color:var(--accent)}
+
+/* ── THE MIDDLE: swap everything below per ad ─────────────────
+   Replace .mock with a mock that DRAMATIZES your feature.
+   This default is a pure-CSS analytics panel (no images needed). */
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3cqw;transform:translateY(-1cqw)}
+.mock{border-radius:2.6cqw;background:#fff;border:1px solid rgba(15,15,20,.08);overflow:hidden;
+  box-shadow:0 2.2cqw 5cqw rgba(15,15,20,.14),inset 0 1px 0 rgba(255,255,255,.9)}
+.mock .bar{display:flex;align-items:center;gap:1.3cqw;padding:2cqw 2.6cqw;border-bottom:1px solid rgba(15,15,20,.07)}
+.mock .bar i{width:1.9cqw;height:1.9cqw;border-radius:50%;background:rgba(15,15,20,.16)}
+.mock .bar .addr{margin-left:1.2cqw;flex:1;height:3cqw;border-radius:99px;background:rgba(15,15,20,.06)}
+.panel{padding:3cqw 3.2cqw}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}
+.kpi{border-radius:1.6cqw;background:#f6f5f2;border:1px solid rgba(15,15,20,.07);padding:2cqw}
+.kpi b{display:block;font-family:var(--disp);font-size:4.4cqw;line-height:1;letter-spacing:-.03em;color:#111116}
+.kpi.up b{color:var(--accent)}
+.kpi span{display:block;margin-top:1cqw;font-size:1.7cqw;font-weight:700;color:var(--ter)}
+.chart{margin-top:2.4cqw;height:22cqw;border-radius:1.6cqw;background:linear-gradient(180deg,#fbfaf9,#f1efec);
+  border:1px solid rgba(15,15,20,.07);display:flex;align-items:flex-end;gap:1.6cqw;padding:2.4cqw}
+.chart em{flex:1;border-radius:1cqw 1cqw 0 0;background:rgba(15,15,20,.16)}
+.chart em.pk{background:linear-gradient(180deg,var(--accent2),var(--accent))}
+
+/* ── SHARED SHELL: gradient CTA, bottom-right (keep) ── */
+.foot{display:flex;align-items:center;justify-content:flex-end;margin-top:auto;padding-top:1.2cqw}
+.cta{display:inline-flex;align-items:center;padding:2.4cqw 4.4cqw;border-radius:999px;color:#fff;
+  font-family:var(--inter);font-size:3cqw;font-weight:600;border:1px solid rgba(255,255,255,.18);
+  background:linear-gradient(135deg,var(--accent2),var(--accent) 60%,#4f7bff);
+  box-shadow:0 0 0 .5cqw rgba(47,107,255,.12),0 1.3cqw 3.2cqw rgba(47,107,255,.4),inset 0 1px 0 rgba(255,255,255,.22)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <!-- shared background — keep -->
+  <div class="dot-grid"></div><div class="fade"></div><div class="dot-lite"></div>
+
+  <!-- HEADLINE — rewrite; put .hl on the one key word -->
+  <h1>Know what's<br>actually <span class="hl">working.</span></h1>
+
+  <div class="mid">
+    <!-- optional glass chip / eyebrow -->
+    <div class="chip"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z" fill="currentColor"/></svg>Real-time analytics</div>
+
+    <!-- MOCK — replace this block with your feature's dramatization -->
+    <div class="mock">
+      <div class="bar"><i></i><i></i><i></i><span class="addr"></span></div>
+      <div class="panel">
+        <div class="kpis">
+          <div class="kpi"><b>12.4k</b><span>VISITORS</span></div>
+          <div class="kpi up"><b>6.1%</b><span>CONVERSION</span></div>
+          <div class="kpi"><b>+38%</b><span>VS LAST WK</span></div>
+        </div>
+        <div class="chart">
+          <em style="height:34%"></em><em style="height:52%"></em><em style="height:44%"></em>
+          <em style="height:68%"></em><em style="height:58%"></em><em class="pk" style="height:92%"></em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA — rewrite the label to this feature's action -->
+  <div class="foot"><span class="cta">See your analytics</span></div>
+</div>
+</body>
+</html>

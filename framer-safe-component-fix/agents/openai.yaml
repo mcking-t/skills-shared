@@ -1,0 +1,4 @@
+interface:
+  display_name: "Framer Safe Component Fix"
+  short_description: "Safely fix Framer custom component layout bugs"
+  default_prompt: "Use this skill to diagnose and safely fix a Framer custom code component layout, sizing, overflow, scroll, or responsive bug."

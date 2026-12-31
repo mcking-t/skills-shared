@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ad · 1:1 — Before / after example</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* DESIGN TOKENS (see ../tokens.css) — brand-neutral */
+:root{
+  --bg:#f8f7f4; --text:#0f0f14; --sec:#6f6b7a; --ter:#9a96a3;
+  --accent:#2f6bff; --accent2:#5b8bff; --hl:#ffe27a;
+  --disp:'Space Grotesk',system-ui,sans-serif; --inter:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{background:#0a0a0c;color:var(--text);font-family:var(--inter);-webkit-font-smoothing:antialiased;
+     overflow:hidden;display:grid;place-items:center}
+
+/* ── THE CANVAS ── */
+.stage{position:relative;width:min(100vw,100vh);height:min(100vw,100vh);
+  background:linear-gradient(178deg,#f8f7f4 0%,#f2f2f4 50%,#e7e6ec 100%);
+  overflow:hidden;container-type:size;isolation:isolate;padding:6.5cqw;
+  display:flex;flex-direction:column}
+
+/* ── SHARED SHELL: layered background ── */
+.stage>.dot-grid{position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(circle,rgba(15,15,20,.075) .17cqw,transparent .18cqw);background-size:1.4cqw 1.4cqw;
+  -webkit-mask-image:linear-gradient(to bottom,#000 40%,rgba(0,0,0,0) 88%);mask-image:linear-gradient(to bottom,#000 40%,rgba(0,0,0,0) 88%)}
+.stage>.fade{position:absolute;left:0;right:0;bottom:0;height:52cqw;pointer-events:none;z-index:0;
+  background:linear-gradient(to top,rgba(18,18,26,.32),rgba(18,18,26,.16) 42%,rgba(18,18,26,0) 100%)}
+.stage>.dot-lite{position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(circle,rgba(255,255,255,.22) .17cqw,transparent .18cqw);background-size:1.4cqw 1.4cqw;
+  -webkit-mask-image:linear-gradient(to top,#000 10%,rgba(0,0,0,0) 46%);mask-image:linear-gradient(to top,#000 10%,rgba(0,0,0,0) 46%)}
+.stage>*{position:relative;z-index:1}
+
+/* ── SHARED SHELL: headline + highlight ── */
+h1{margin:0;font-family:var(--disp);font-weight:700;font-size:7.8cqw;line-height:1.02;
+   letter-spacing:-.035em;color:var(--text)}
+h1 .hl{position:relative;display:inline-block}
+h1 .hl::after{content:"";position:absolute;left:-.4cqw;right:-.4cqw;bottom:.55cqw;height:1.8cqw;
+   background:var(--hl);border-radius:.5cqw;z-index:-1;opacity:.9}
+
+/* ── THE MIDDLE: before / after split ── */
+.mid{flex:1;display:flex;align-items:center;justify-content:center;transform:translateY(-1cqw)}
+.compare{position:relative;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:3.4cqw;align-items:center}
+.side{position:relative;border-radius:2.2cqw;overflow:hidden;background:#fff;border:1px solid rgba(15,15,20,.08);
+  box-shadow:0 2cqw 4.6cqw rgba(15,15,20,.12),inset 0 1px 0 rgba(255,255,255,.9)}
+.side .tag{position:absolute;top:2cqw;left:2cqw;z-index:2;font-size:1.9cqw;font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;padding:.9cqw 1.9cqw;border-radius:999px;line-height:1}
+.side.before{filter:grayscale(1) contrast(.92);opacity:.72;transform:scale(.94)}
+.side.before .tag{color:#5b5761;background:#e7e5e2;border:1px solid rgba(15,15,20,.1)}
+.side.after{border-color:rgba(47,107,255,.45);
+  box-shadow:0 0 0 1px rgba(47,107,255,.14),0 3cqw 6cqw rgba(47,107,255,.24),inset 0 1px 0 rgba(255,255,255,.9)}
+.side.after .tag{color:#fff;background:linear-gradient(135deg,var(--accent2),var(--accent))}
+.pg{padding:5cqw 2.6cqw 3cqw}
+.pg .tt{height:3.4cqw;width:70%;border-radius:.9cqw;background:rgba(15,15,20,.8)}
+.pg .ln{height:1.4cqw;margin-top:1.4cqw;border-radius:99px;background:rgba(15,15,20,.14)}
+.pg .ln.s{width:54%}
+.pg .btn{margin-top:2.4cqw;height:3.8cqw;width:46%;border-radius:999px;background:rgba(15,15,20,.28)}
+.side.after .pg .btn{background:linear-gradient(135deg,var(--accent2),var(--accent))}
+.pg .shot{margin-top:2.4cqw;height:14cqw;border-radius:1.3cqw;background:#eeece9;border:1px solid rgba(15,15,20,.06)}
+.side.after .pg .shot{background:linear-gradient(160deg,#e8efff,#dbe6ff)}
+.arrow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
+  width:7.4cqw;height:7.4cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#fff;background:linear-gradient(135deg,var(--accent2),var(--accent));
+  box-shadow:0 1.6cqw 3.4cqw rgba(47,107,255,.4),inset 0 1px 0 rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.35)}
+.arrow svg{width:4cqw;height:4cqw}
+
+/* ── SHARED SHELL: gradient CTA ── */
+.foot{display:flex;align-items:center;justify-content:flex-end;margin-top:auto;padding-top:1.2cqw}
+.cta{display:inline-flex;align-items:center;padding:2.4cqw 4.4cqw;border-radius:999px;color:#fff;
+  font-family:var(--inter);font-size:3cqw;font-weight:600;border:1px solid rgba(255,255,255,.18);
+  background:linear-gradient(135deg,var(--accent2),var(--accent) 60%,#4f7bff);
+  box-shadow:0 0 0 .5cqw rgba(47,107,255,.12),0 1.3cqw 3.2cqw rgba(47,107,255,.4),inset 0 1px 0 rgba(255,255,255,.22)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="dot-grid"></div><div class="fade"></div><div class="dot-lite"></div>
+
+  <h1>From flat<br>to <span class="hl">flawless.</span></h1>
+
+  <div class="mid">
+    <div class="compare">
+      <div class="side before">
+        <span class="tag">Before</span>
+        <div class="pg"><div class="tt"></div><div class="ln"></div><div class="ln s"></div><div class="btn"></div><div class="shot"></div></div>
+      </div>
+      <div class="side after">
+        <span class="tag">After</span>
+        <div class="pg"><div class="tt"></div><div class="ln"></div><div class="ln s"></div><div class="btn"></div><div class="shot"></div></div>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13m0 0l-5.5-5.5M18 12l-5.5 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+
+  <div class="foot"><span class="cta">Upgrade your page</span></div>
+</div>
+</body>
+</html>

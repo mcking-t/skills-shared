@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Preview of All Your Ads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0f0f14;color:#f4f3f7;font-family:'Inter',system-ui,sans-serif;padding:40px;-webkit-font-smoothing:antialiased}
+  header{max-width:1240px;margin:0 auto 28px}
+  h1{font-weight:800;font-size:28px;line-height:1.1;margin:0 0 6px}
+  p{color:#a8a4b2;margin:0;font-size:14px;line-height:1.45}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;max-width:1240px;margin:0 auto}
+  .card{margin:0;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:#191922;overflow:hidden;box-shadow:0 16px 36px rgba(0,0,0,.28)}
+  .frame{position:relative;aspect-ratio:1/1;background:#0a0a0c;overflow:hidden}
+  iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0a0a0c}
+  figcaption{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;font-size:13px;font-weight:800;color:#e8e5ef}
+  figcaption span{display:block;margin-top:3px;color:#9a96a3;font-size:12px;font-weight:600;line-height:1.35}
+  figcaption a{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 13px;border-radius:999px;background:#272534;color:#fff;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
+  @media (max-width:760px){body{padding:22px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <header>
+    <h1>Preview of all your ads</h1>
+    <p>Live previews of every 1:1 ad in the set. Copy the template, add a card here for each new ad.</p>
+  </header>
+
+  <main class="grid">
+    <!-- One <figure> per ad. Duplicate for each new ad file. -->
+    <figure class="card">
+      <div class="frame"><iframe title="Template ad" src="html/ad-1x1-template.html"></iframe></div>
+      <figcaption><div>Template<span>Copy me to start a new ad</span></div><a href="html/ad-1x1-template.html">Open</a></figcaption>
+    </figure>
+
+    <figure class="card">
+      <div class="frame"><iframe title="3D skew example ad" src="html/ad-1x1-3d-skew.html"></iframe></div>
+      <figcaption><div>3D skew<span>Example: device tilted in 3D space</span></div><a href="html/ad-1x1-3d-skew.html">Open</a></figcaption>
+    </figure>
+
+    <figure class="card">
+      <div class="frame"><iframe title="Before and after example ad" src="html/ad-1x1-before-after.html"></iframe></div>
+      <figcaption><div>Before / after<span>Example: dull vs. vibrant, side by side</span></div><a href="html/ad-1x1-before-after.html">Open</a></figcaption>
+    </figure>
+  </main>
+</body>
+</html>

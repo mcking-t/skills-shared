@@ -1,0 +1,26 @@
+{
+  "id": "retargeting-ad-kit",
+  "name": "Retargeting Ad Kit",
+  "version": "1.0.0",
+  "owner": "buildwithomar",
+  "license": "community",
+  "type": "design-kit",
+  "summary": "A design system and starter set for building polished 1:1 (square) HTML retargeting ads that show a product feature in action, then export to crisp 1080px PNGs. Ships a reusable ad shell, a live gallery, and a binding style contract so every ad in a set looks like one family.",
+  "tagline": "One design system, a whole set of on-brand square ads",
+  "tags": [
+    "ads",
+    "marketing",
+    "design-system",
+    "html",
+    "template"
+  ],
+  "seed": {
+    "mode": "immediate",
+    "prompt": "The Retargeting Ad Kit is now installed in this project. It builds a set of 1:1 square HTML ads that share one design system, plus a live gallery to view them. First read ads/RESOURCE.md - its style rules are binding. Then ask me two things: (1) the product or brand these ads are for, and (2) the 3-6 features or angles each ad should sell. For each angle, copy html/ad-1x1-template.html to a new file, keep the shared shell (dot grid, display headline with highlight, glass chips, gradient CTA, container-query sizing) and swap in that feature's headline, mock, and CTA. Register every new ad in index.html so the gallery stays complete. When there's at least one ad, open the gallery with set_preview so I can see it, and commit. If I have brand fonts or product images, tell me they belong in the project Vault or an assets/ folder - never hard-code secrets."
+  },
+  "tile": {
+    "color": "violet",
+    "glyph": "megaphone"
+  },
+  "github": "https://github.com/buildwithomar/retargeting-ad-kit"
+}

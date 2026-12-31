@@ -1,0 +1,31 @@
+/* ============================================================
+   Retargeting Ad Kit — design tokens (reference)
+   Each ad INLINES these in its own <style> so the file stays
+   portable and exports cleanly. This file is the canonical copy;
+   keep the two in sync when you evolve the system.
+
+   BRAND-NEUTRAL by default. Re-skin the whole set by changing
+   --accent / --accent2 (the CTA) and --hl (the highlight swipe).
+   ============================================================ */
+
+:root{
+  /* surfaces */
+  --bg:#f8f7f4;          /* light stage base            */
+  --text:#0f0f14;        /* near-black headline / body  */
+  --sec:#6f6b7a;         /* secondary text              */
+  --ter:#9a96a3;         /* tertiary / captions         */
+
+  /* accents — swap these three to re-skin the whole set */
+  --accent:#2f6bff;      /* CTA core / emphasis         */
+  --accent2:#5b8bff;     /* CTA highlight               */
+  --hl:#ffe27a;          /* highlight swipe under key word (amber marker) */
+
+  /* type — swap --disp for a brand display face */
+  --disp:'Space Grotesk',system-ui,sans-serif;
+  --inter:'Inter',system-ui,sans-serif;
+}
+
+/* SIZING LAW: the ad canvas is a square with container-type:size.
+   Every dimension inside it uses cqw (1cqw = 1% of the square's
+   width). That is why one file is right at thumbnail AND at 1080px.
+   Do NOT introduce px for layout inside .stage. */
